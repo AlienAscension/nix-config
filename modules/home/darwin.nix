@@ -37,7 +37,7 @@ let
     fi
   '';
   ghosttyWindow = cmd: "exec-and-forget ${ghosttyWindowScript}${lib.optionalString (cmd != null) " ${cmd}"}";
-  workspaces = lib.range 1 10;
+  workspaces = lib.range 1 8;
 in
 {
   # AeroSpace tiling window manager — replaces Hyprland on macOS.
