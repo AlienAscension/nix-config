@@ -65,7 +65,6 @@ in
 
       # Float common dialog-like apps.
       on-window-detected = map (app: { "if".app-name-regex-substring = app; run = "layout floating"; }) [
-        "finder"
         "settings"
         "1password"
         "quicktime"
@@ -117,8 +116,10 @@ in
         "${mainMod}-shift-equal" = "resize smart +50";
 
         # Layout cycling
+        # Hyprland-style: tiles only. Accordion (stacked, overlapping windows)
+        # lives in service mode (leader+shift+; then a) so it can't be hit by
+        # accident; leader+/ always gets you back to tiles.
         "${mainMod}-slash" = "layout tiles horizontal vertical";
-        "${mainMod}-comma" = "layout accordion horizontal vertical";
 
         # Scratchpad / previous workspace
         "${mainMod}-s" = [ "workspace-back-and-forth" ]; # Approximation of special workspace toggle
@@ -142,6 +143,7 @@ in
         esc = [ "reload-config" "mode main" ];
         r = [ "flatten-workspace-tree" "mode main" ];
         f = [ "layout floating tiling" "mode main" ];
+        a = [ "layout accordion horizontal vertical" "mode main" ];
         backspace = [ "close-all-windows-but-current" "mode main" ];
       };
 
