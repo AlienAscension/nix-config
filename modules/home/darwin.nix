@@ -87,7 +87,6 @@ in
         "${mainMod}-q" = "close --quit-if-last-window";
         "${mainMod}-v" = "layout floating tiling";
         "${mainMod}-f" = "fullscreen";
-        "f11" = "fullscreen";
 
         # Focus movement (arrows + vim keys)
         "${mainMod}-left" = "focus left";
@@ -116,13 +115,10 @@ in
         "${mainMod}-shift-equal" = "resize smart +50";
 
         # Layout cycling
-        # Hyprland-style: tiles only. Accordion (stacked, overlapping windows)
-        # lives in service mode (leader+shift+; then a) so it can't be hit by
-        # accident; leader+/ always gets you back to tiles.
         "${mainMod}-slash" = "layout tiles horizontal vertical";
 
         # Scratchpad / previous workspace
-        "${mainMod}-s" = [ "workspace-back-and-forth" ]; # Approximation of special workspace toggle
+        "${mainMod}-s" = "summon-workspace S";
         "${mainMod}-shift-s" = "move-node-to-workspace S";
         "${mainMod}-tab" = "workspace-back-and-forth";
         "${mainMod}-shift-tab" = "move-workspace-to-monitor --wrap-around next";
@@ -143,18 +139,13 @@ in
         esc = [ "reload-config" "mode main" ];
         r = [ "flatten-workspace-tree" "mode main" ];
         f = [ "layout floating tiling" "mode main" ];
-        a = [ "layout accordion horizontal vertical" "mode main" ];
         backspace = [ "close-all-windows-but-current" "mode main" ];
       };
 
-      # The external LG is the primary work display: route every workspace
-      # there. Fall back to 'main' when the LG isn't connected (undocked) so
-      # workspaces still land on the built-in display. The scratchpad "S" is
-      # unassigned, so it defaults to the macOS main display (the MacBook).
-      # NOTE: AeroSpace doesn't support i3-style "switch on the focused
-      # monitor"; a workspace always appears on its assigned monitor.
-      workspace-to-monitor-force-assignment =
-        lib.genAttrs (map toString workspaces) (_: [ "LG" "main" ]);
+      workspace-to-monitor-force-assignment = lib.genAttrs (map toString workspaces) (ws:
+        if lib.toInt ws <= 4
+        then [ "^(?!built-in)" "main" ]
+        else [ "3" "^(?!built-in)" "main" ]);
     };
   };
 

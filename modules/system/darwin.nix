@@ -60,6 +60,16 @@
   # Keep the native menu bar visible.
   system.defaults.NSGlobalDomain._HIHideMenuBar = false;
 
+  system.defaults.WindowManager = {
+    EnableTilingByEdgeDrag = false;
+    EnableTopTilingByEdgeDrag = false;
+    EnableTilingOptionAccelerator = false;
+  };
+  system.defaults.spaces.spans-displays = true;
+  system.defaults.dock.expose-group-apps = true;
+  system.defaults.dock.mru-spaces = false;
+  system.defaults.NSGlobalDomain.NSAutomaticWindowAnimationsEnabled = false;
+
   # Keyboard
   # Caps Lock is handled by Karabiner instead (tap = Escape, hold = AeroSpace
   # Hyper); the system-level HID remap would fight it, so leave it off.
