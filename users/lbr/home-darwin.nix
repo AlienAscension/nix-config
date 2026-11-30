@@ -17,7 +17,7 @@
   home.packages = [ pkgs.nodejs ];
 
   programs.git.settings.user = {
-    name = "Linus Breitenberger";
-    email = "linus.breitenberger@inovex.de";
+    name = "AlienAscension";
+    email = "148532831+AlienAscension@users.noreply.github.com";
   };
 }

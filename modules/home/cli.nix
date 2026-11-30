@@ -102,7 +102,12 @@
     enableZshIntegration = true;
   };
 
-  programs.git.enable = true;
+  programs.git = {
+    enable = true;
+    includes = [
+      { path = "~/.config/git/config.local"; }
+    ];
+  };
 
   programs.tealdeer.enable = true;
 
@@ -153,7 +158,10 @@
     enableDefaultConfig = false;
 
     # Lima writes one ssh.config per instance, defining the host lima-<name>.
-    includes = [ "~/.lima/*/ssh.config" ];
+    includes = [
+      "~/.lima/*/ssh.config"
+      "~/.ssh/config.local"
+    ];
 
     settings = {
       "*" = {
@@ -174,11 +182,6 @@
         User = "git";
         Port = 2222;
         IdentityFile = "/run/agenix/ssh-personal-git";
-      };
-
-      "gitlab.inovex.de" = {
-        User = "git";
-        IdentityFile = "/run/agenix/ssh-work-git";
       };
 
       "cloud.lindabre.de" = {
