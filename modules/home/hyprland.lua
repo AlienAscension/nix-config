@@ -37,7 +37,7 @@ hl.config({
     input = {
         kb_layout = "eu,de",
         kb_variant = ",",
-        kb_options = "grp:alt_shift_toggle",
+        kb_options = "grp:alt_shift_toggle,caps:super",
         follow_mouse = 1,
         touchpad = {
             natural_scroll = true,
@@ -48,6 +48,15 @@ hl.config({
 -- Keybinds
 local mainMod = "SUPER"
 
+local function clipboard(key)
+    local w = hl.get_active_window()
+    local term = w ~= nil and w.class:lower():find("ghostty") ~= nil
+    hl.dispatch(hl.dsp.send_shortcut({ mods = term and "CTRL SHIFT" or "CTRL", key = key }))
+end
+
+hl.bind(mainMod .. " + C", function() clipboard("c") end)
+hl.bind(mainMod .. " + V", function() clipboard("v") end)
+
 -- Launchers
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd("ghostty"))
 hl.bind(mainMod .. " + D",      hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))
@@ -57,7 +66,7 @@ hl.bind(mainMod .. " + Y",      hl.dsp.exec_cmd("ghostty -e yazi"))
 
 -- Window management
 hl.bind(mainMod .. " + Q",      hl.dsp.window.close())
-hl.bind(mainMod .. " + V",      hl.dsp.window.float({ action = "toggle" }))
+hl.bind(mainMod .. " + SHIFT + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + F",      hl.dsp.window.fullscreen())
 hl.bind("F11",                  hl.dsp.window.fullscreen())
 hl.bind(mainMod .. " + M",      hl.dsp.exit())
