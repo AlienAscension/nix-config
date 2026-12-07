@@ -82,7 +82,7 @@
 
       ''
         # pass
-        export PASSWORD_STORE_DIR="$HOME/git/pass"
+        export PASSWORD_STORE_DIR="$HOME/git/personal/pass"
 
         # kubecolor: wrap kubectl with colored output
         alias kubectl=kubecolor
