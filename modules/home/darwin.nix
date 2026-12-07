@@ -175,12 +175,13 @@ in
   #
   # Karabiner's own config is managed here so the rules are always active; don't
   # edit it from the Karabiner GUI or home-manager will revert it on next switch.
-  xdg.configFile."karabiner/karabiner.json" = {
-    # `force` because Karabiner rewrites its config as a regular file on launch;
-    # without it home-manager tries to back the file up on every switch and
-    # fails once a .backup already exists.
-    force = true;
-    text = builtins.toJSON {
+  #
+  # Installed as a regular writable file rather than an xdg.configFile symlink:
+  # Karabiner refuses a read-only config (/nix/store) and shows a "cannot be
+  # saved safely" warning on every launch.
+  home.activation.karabinerConfig =
+    let
+      json = pkgs.writeText "karabiner.json" (builtins.toJSON {
     profiles = [
       {
         name = "Default profile";
@@ -251,8 +252,13 @@ in
         ];
       }
     ];
-    };
-  };
+    });
+    in
+    lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      run mkdir -p "$HOME/.config/karabiner"
+      run rm -f "$HOME/.config/karabiner/karabiner.json"
+      run install -m 600 ${json} "$HOME/.config/karabiner/karabiner.json"
+    '';
 
   # Also enable the native Control+Space toggle as a manual fallback. It ships
   # disabled on macOS.
