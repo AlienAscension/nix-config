@@ -13,6 +13,10 @@
       {
         opencode = unstable.opencode;
         graphify = unstable.graphify;
+        chatgpt = (import inputs.nixpkgs-unstable {
+          system = pkgs.stdenv.hostPlatform.system;
+          config.allowUnfree = true;
+        }).chatgpt;
       })
   ];
 
@@ -139,6 +143,9 @@
     pulse.enable = true;
     jack.enable = true;
   };
+
+  # Flatpak (GeForce NOW and other non-nixpkgs desktop apps)
+  services.flatpak.enable = true;
 
   # XDG Portals (screen sharing, file dialogs)
   xdg.portal = {
